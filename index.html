@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Explorer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#6d28d9" />
+</head>
+<body>
+  <header>
+    <h1>📘 Word Explorer</h1>
+    <p>Search, learn, save, and practise new words.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="wordInput">Enter a word</label>
+      <div class="search-row">
+        <input id="wordInput" type="text" placeholder="e.g. benevolent" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="title-row">
+        <div>
+          <h2 id="wordTitle"></h2>
+          <p id="phonetic"></p>
+        </div>
+        <button id="audioBtn" class="small hidden">🔊</button>
+      </div>
+
+      <p><strong>Part of speech:</strong> <span id="partOfSpeech"></span></p>
+      <p><strong>Meaning:</strong> <span id="definition"></span></p>
+      <p id="exampleLine"></p>
+
+      <div id="synonymBox" class="tag-box"></div>
+      <div id="antonymBox" class="tag-box"></div>
+
+      <label for="ownSentence">My own sentence</label>
+      <textarea id="ownSentence" placeholder="Write your own sentence using this word..."></textarea>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="Any notes, teacher comments, or reminders..."></textarea>
+
+      <button id="saveBtn">Save to My Dictionary</button>
+    </section>
+
+    <section class="card">
+      <div class="title-row">
+        <h2>My Dictionary</h2>
+        <span id="wordCount" class="pill">0 words</span>
+      </div>
+
+      <input id="filterInput" type="text" placeholder="Search saved words..." />
+
+      <div class="az" id="azButtons"></div>
+
+      <ul id="savedList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Works offline for saved words. New word searches need internet.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
